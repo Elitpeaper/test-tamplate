@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumière Beauty — Natural Cosmetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- =============================================
+     ANNOUNCEMENT BAR
+     BACKEND: Fetch from CMS / promotions API
+     ============================================= -->
+<div class="announce">
+  Free shipping on orders over $55 &nbsp;·&nbsp;
+  Use code <strong>GLOW10</strong> for 10% off &nbsp;
+  <a href="#">Shop now →</a>
+</div>
+
+<!-- =============================================
+     HEADER
+     ============================================= -->
+<header class="header" id="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="/" class="nav-logo">Lumière <span>Beauty</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#featured">Bestsellers</a></li>
+        <li><a href="#">Ingredients</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- BACKEND: Hook up search modal -->
+        <button class="nav-icon-btn" title="Search" onclick="alert('Hook up search modal')">🔍</button>
+        <!-- BACKEND: Hook up wishlist page -->
+        <button class="nav-icon-btn" title="Wishlist" onclick="alert('Hook up wishlist')">♡</button>
+        <!-- Cart drawer trigger -->
+        <button class="nav-icon-btn" title="Cart" onclick="toggleCart()" style="position:relative">
+          🛒
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <!-- BACKEND: Hook up user auth -->
+        <button class="nav-icon-btn" title="Account" onclick="alert('Hook up user auth')">👤</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- =============================================
+     HERO SECTION
+     BACKEND: CMS-driven headline + featured product
+     ============================================= -->
+<main>
+<section class="hero" style="padding-left:max(32px, calc((100vw - 1160px)/2))">
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Arrivals · Spring 2025</div>
+    <h1>Beauty rooted<br>in <em>pure nature</em></h1>
+    <p class="hero-desc">
+      Handcrafted cosmetics with organic botanicals, cold-pressed oils, and zero harmful chemicals. From field to face — transparently.
+    </p>
+    <div class="hero-actions">
+      <!-- BACKEND: Link to collection page -->
+      <a href="#shop" class="btn-primary">Shop the collection</a>
+      <a href="#featured" class="btn-outline">Our story</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Natural</div>
+      </div>
+      <div>
+        <div class="stat-num">48k+</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Harmful chemicals</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <!-- BACKEND: Replace emoji with <img src="{{hero_product.image}}" /> -->
+    <div class="hero-product-card">
+      <div class="hero-product-emoji">🌹</div>
+      <div class="hero-product-name">Rose Hip Face Oil</div>
+      <div class="hero-product-sub">30ml · Face care · Best seller</div>
+      <div class="hero-product-price">$42.00</div>
+      <!-- BACKEND: data-product-id="{{ product.id }}" -->
+      <button class="hero-product-btn" onclick="addToCart('Rose Hip Face Oil')">Add to cart</button>
+    </div>
+    <div class="float-badge float-badge-1"><span class="badge-dot"></span> In stock · 142 left</div>
+    <div class="float-badge float-badge-2">⭐ 4.9 · 2.4k reviews</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <!-- Duplicated for infinite loop -->
+    <span class="marquee-item">Vegan <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Cruelty free <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Certified organic <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">No parabens <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Eco packaging <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Carbon neutral <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Dermatologist tested <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Vegan <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Cruelty free <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Certified organic <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">No parabens <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Eco packaging <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Carbon neutral <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">Dermatologist tested <span class="marquee-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- =============================================
+     CATEGORIES
+     BACKEND: Fetch from /api/categories
+     ============================================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Explore</div>
+      <h2 class="section-title">Shop by <em>category</em></h2>
+    </div>
+    <!-- BACKEND: Loop through categories -->
+    <div class="cats-grid">
+      <div class="cat-card">
+        <div class="cat-card-bg" style="background:linear-gradient(135deg,#f5e8e0,#fef3e2)">🌹</div>
+        <div class="cat-card-overlay">
+          <div>
+            <div class="cat-card-label">Face care</div>
+            <div class="cat-card-count">14 products</div>
+          </div>
+        </div>
+        <button class="cat-card-btn">→</button>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-bg" style="background:linear-gradient(135deg,#e0ede0,#f0ede6)">🥭</div>
+        <div class="cat-card-overlay">
+          <div>
+            <div class="cat-card-label">Body care</div>
+            <div class="cat-card-count">11 products</div>
+          </div>
+        </div>
+        <button class="cat-card-btn">→</button>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-bg" style="background:linear-gradient(135deg,#ede8f5,#f5f0e0)">💧</div>
+        <div class="cat-card-overlay">
+          <div>
+            <div class="cat-card-label">Hair care</div>
+            <div class="cat-card-count">8 products</div>
+          </div>
+        </div>
+        <button class="cat-card-btn">→</button>
+      </div>
+      <div class="cat-card">
+        <div class="cat-card-bg" style="background:linear-gradient(135deg,#f5f0e0,#fef3e2)">✨</div>
+        <div class="cat-card-overlay">
+          <div>
+            <div class="cat-card-label">Gift sets</div>
+            <div class="cat-card-count">6 sets</div>
+          </div>
+        </div>
+        <button class="cat-card-btn">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PRODUCT GRID
+     BACKEND: Fetch from /api/products?category=X&sort=Y
+     ============================================= -->
+<section class="section section-alt" id="shop">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Collection</div>
+      <h2 class="section-title">Our <em>products</em></h2>
+      <p class="section-sub">Every formula is crafted with traceable, sustainably sourced ingredients.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <!-- BACKEND: Active state driven by query param ?category= -->
+        <button class="filter-tab active" onclick="setTab(this)">All</button>
+        <button class="filter-tab" onclick="setTab(this)">Face</button>
+        <button class="filter-tab" onclick="setTab(this)">Body</button>
+        <button class="filter-tab" onclick="setTab(this)">Hair</button>
+        <button class="filter-tab" onclick="setTab(this)">Gifts</button>
+      </div>
+      <!-- BACKEND: Sort param drives API query -->
+      <select class="sort-select">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest first</option>
+        <option>Best reviewed</option>
+      </select>
+    </div>
+
+    <!-- BACKEND: Loop through products array -->
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img" style="background:#f5e8e0">
+          🌹
+          <span class="product-tag">Best seller</span>
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Face</span>
+            <span class="product-rating"><span class="stars">★★★★★</span> 4.9 (241)</span>
+          </div>
+          <div class="product-name">Rose Hip Face Oil</div>
+          <div class="product-desc">Regenerating facial oil with rosehip & vitamin E for radiant skin.</div>
+          <div class="product-footer">
+            <span><span class="product-price">$42</span><span class="product-price-old">$52</span></span>
+            <button class="add-to-cart-btn" onclick="addToCart('Rose Hip Face Oil')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#e0ede0">
+          🌿
+          <span class="product-tag new">New</span>
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Face</span>
+            <span class="product-rating"><span class="stars">★★★★★</span> 4.8 (87)</span>
+          </div>
+          <div class="product-name">Green Clay Mask</div>
+          <div class="product-desc">Deep cleansing mask with kaolin & aloe vera for purified pores.</div>
+          <div class="product-footer">
+            <span class="product-price">$28</span>
+            <button class="add-to-cart-btn" onclick="addToCart('Green Clay Mask')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#fef3e2">
+          ✨
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Face</span>
+            <span class="product-rating"><span class="stars">★★★★★</span> 4.9 (196)</span>
+          </div>
+          <div class="product-name">Vitamin C Serum</div>
+          <div class="product-desc">Brightening serum with kakadu plum extract for an even glow.</div>
+          <div class="product-footer">
+            <span class="product-price">$56</span>
+            <button class="add-to-cart-btn" onclick="addToCart('Vitamin C Serum')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#f5efe3">
+          🥭
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Body</span>
+            <span class="product-rating"><span class="stars">★★★★☆</span> 4.7 (134)</span>
+          </div>
+          <div class="product-name">Shea Body Butter</div>
+          <div class="product-desc">Deeply nourishing butter with mango & cocoa for silky skin.</div>
+          <div class="product-footer">
+            <span class="product-price">$34</span>
+            <button class="add-to-cart-btn" onclick="addToCart('Shea Body Butter')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#ede8f5">
+          💜
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Body</span>
+            <span class="product-rating"><span class="stars">★★★★★</span> 4.8 (79)</span>
+          </div>
+          <div class="product-name">Lavender Body Scrub</div>
+          <div class="product-desc">Exfoliating sea salt scrub with lavender & jojoba oil.</div>
+          <div class="product-footer">
+            <span class="product-price">$26</span>
+            <button class="add-to-cart-btn" onclick="addToCart('Lavender Body Scrub')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#f5f0e0">
+          💧
+          <div class="product-actions">
+            <button class="product-action-btn" title="Quick view">👁</button>
+            <button class="product-action-btn" title="Wishlist">♡</button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat">Hair</span>
+            <span class="product-rating"><span class="stars">★★★★★</span> 4.9 (112)</span>
+          </div>
+          <div class="product-name">Argan Hair Serum</div>
+          <div class="product-desc">Silky smoothing serum with pure Moroccan argan oil.</div>
+          <div class="product-footer">
+            <span class="product-price">$38</span>
+            <button class="add-to-cart-btn" onclick="addToCart('Argan Hair Serum')">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     USP BAR
+     ============================================= -->
+<section class="section" style="padding-top:40px;padding-bottom:40px">
+  <div class="container">
+    <div class="usp-grid">
+      <div class="usp-item">
+        <div class="usp-icon">🌿</div>
+        <div class="usp-title">100% Natural</div>
+        <div class="usp-desc">No parabens, sulphates or synthetic fragrances. Ever.</div>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">🚚</div>
+        <div class="usp-title">Free Shipping</div>
+        <div class="usp-desc">On all orders above $55. Delivered in eco-friendly packaging.</div>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">↩</div>
+        <div class="usp-title">30-Day Returns</div>
+        <div class="usp-desc">Not happy? Return hassle-free within 30 days of delivery.</div>
+      </div>
+      <div class="usp-item">
+        <div class="usp-icon">🔒</div>
+        <div class="usp-title">Secure Checkout</div>
+        <div class="usp-desc">256-bit SSL encryption. Your data is always protected.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FEATURED PRODUCT
+     BACKEND: Fetch from /api/products/featured
+     ============================================= -->
+<section class="section section-alt" id="featured">
+  <div class="container">
+    <div class="featured-layout">
+      <div class="featured-visual">
+        <!-- BACKEND: Replace with <img src="{{featured.image}}" /> -->
+        🌹
+        <div class="featured-badge">★ Best seller</div>
+      </div>
+      <div class="featured-content">
+        <div class="featured-eyebrow">Featured product</div>
+        <h2 class="featured-title">Rose Hip<br><em>Face Oil</em></h2>
+        <p class="featured-desc">
+          Our most-loved formula. Cold-pressed rosehip seed oil combined with vitamin E and jojoba delivers deep hydration, reduces fine lines, and gives skin a natural luminous glow. Suitable for all skin types.
+        </p>
+        <div class="ingredient-tags">
+          <span class="ingredient-tag">Rosehip seed oil</span>
+          <span class="ingredient-tag">Vitamin E</span>
+          <span class="ingredient-tag">Jojoba oil</span>
+          <span class="ingredient-tag">Argan oil</span>
+          <span class="ingredient-tag">Calendula</span>
+        </div>
+        <div class="featured-price-row">
+          <div class="featured-price">$42.00</div>
+          <div class="review-mini">⭐ 4.9 · 2,400 reviews</div>
+        </div>
+        <!-- BACKEND: data-product-id="{{ featured.id }}" -->
+        <button class="btn-primary" onclick="addToCart('Rose Hip Face Oil')">Add to cart</button>
+        &nbsp;
+        <button class="btn-outline">Learn more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     TESTIMONIALS
+     BACKEND: Fetch from /api/reviews?featured=true
+     ============================================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Reviews</div>
+      <h2 class="section-title">What our <em>customers</em> say</h2>
+      <p class="section-sub">Over 48,000 happy customers and counting.</p>
+    </div>
+    <!-- BACKEND: Loop through reviews -->
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The Rose Hip Oil completely transformed my skin. I've tried dozens of serums and nothing comes close. My skin has never looked this radiant."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Sophie L.</div>
+            <div class="author-loc">Paris, France · Verified buyer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Finally a natural brand that actually delivers results. The Green Clay Mask cleared my skin in two weeks. I'm obsessed with everything from Lumière."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍🦱</div>
+          <div>
+            <div class="author-name">Mia K.</div>
+            <div class="author-loc">Berlin, Germany · Verified buyer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I love that every ingredient is traceable and honestly explained. The Vitamin C Serum has become my daily non-negotiable. Beautiful packaging too."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div>
+            <div class="author-name">Arya M.</div>
+            <div class="author-loc">Istanbul, Turkey · Verified buyer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     NEWSLETTER
+     BACKEND: POST to /api/newsletter/subscribe
+     ============================================= -->
+<section class="newsletter-section">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-eyebrow">Stay in the loop</div>
+    <h2 class="section-title" style="color:#fff">Join the <em>Lumière</em> family</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6)">Get early access to new launches, exclusive discounts, and honest skincare tips — straight to your inbox.</p>
+    <!-- BACKEND: Form submit → POST /api/newsletter -->
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address" id="nl-email" />
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Lumière <span>Beauty</span></div>
+        <p class="footer-desc">Crafted with love and the finest organic ingredients from around the world. Beauty that is kind to your skin and the planet.</p>
+        <div class="footer-social">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">f</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">▶</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">Face care</a></li>
+          <li><a href="#">Body care</a></li>
+          <li><a href="#">Hair care</a></li>
+          <li><a href="#">Gift sets</a></li>
+          <li><a href="#">New arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Our ingredients</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">Shipping info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track order</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lumière Beauty. All rights reserved.</span>
+      <div class="payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">AMEX</span>
+        <span class="pay-icon">PayPal</span>
+        <span class="pay-icon">Apple Pay</span>
+      </div>
+      <span><a href="#" style="color:inherit">Privacy</a> · <a href="#" style="color:inherit">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================================
+     CART DRAWER
+     BACKEND: Sync with cart API / localStorage
+     ============================================= -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <div class="cart-drawer-title">Your cart</div>
+    <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <p style="text-align:center;color:var(--text-muted);padding:40px 0;font-size:14px">Your cart is empty.<br>Add something lovely 🌿</p>
+  </div>
+  <div class="cart-drawer-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cart-total-display">$0</span>
+    </div>
+    <!-- BACKEND: Link to /checkout -->
+    <button class="checkout-full-btn" onclick="alert('Proceed to checkout')">Proceed to checkout →</button>
+    <a class="continue-shopping" onclick="toggleCart()">Continue shopping</a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart</div>
+
+<!-- =============================================
+     JAVASCRIPT
+     BACKEND NOTES:
+     - Replace cartItems array with API-backed state
+     - Persist cart to localStorage or session
+     - Wire addToCart to POST /api/cart
+     ============================================= -->
+<script src="/main.js"></script>
+
+</body>
+</html>
